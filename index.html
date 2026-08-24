@@ -30,7 +30,10 @@
     background: var(--bg);
     color: var(--ink);
   }
-  h1, h2, h3, .display {
+  h1, h2, h3 {
+    font-family: 'Inter', sans-serif;
+  }
+  .brand, .stat-card .value {
     font-family: 'Space Grotesk', sans-serif;
   }
   .layout { display: flex; min-height: 100vh; }
@@ -188,14 +191,14 @@
       </div>
 
       <div class="section">
-        <div class="section-head"><h2>Sorotan Pencapaian & Masalah Baru (7 hari terakhir)</h2></div>
+        <div class="section-head"><h2>Sorotan Perubahan Status (7 hari terakhir)</h2></div>
         <div class="two-col">
           <div class="panel">
-            <h3><span class="badge-dot good"></span> Pencapaian</h3>
+            <h3><span class="badge-dot good"></span> Baru Selesai</h3>
             <div id="list-pencapaian"></div>
           </div>
           <div class="panel">
-            <h3><span class="badge-dot danger"></span> Masalah Baru</h3>
+            <h3><span class="badge-dot danger"></span> Perlu Tindak Lanjut</h3>
             <div id="list-masalah"></div>
           </div>
         </div>
@@ -210,7 +213,7 @@
       </div>
 
       <div class="section">
-        <div class="section-head"><h2>Radar Deadline — Top 10 Perlu Diperhatikan</h2></div>
+        <div class="section-head"><h2>Radar Deadline — Top 10</h2></div>
         <div class="table-wrap">
           <table>
             <thead><tr><th>Cabang</th><th>Pekerjaan</th><th>Status</th><th>Sisa / Terlambat</th></tr></thead>
@@ -310,7 +313,7 @@ function renderGreeting() {
   else if (hour >= 15 && hour < 18) sapa = 'Selamat sore';
   const tgl = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   document.getElementById('greet-date').textContent = tgl;
-  document.getElementById('greet-title').textContent = sapa + ', tim Departemen Proyek 👋';
+  document.getElementById('greet-title').textContent = sapa + ', team 👋';
 }
 
 // ---------- FETCH HELPER ----------
