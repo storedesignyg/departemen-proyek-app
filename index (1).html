@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Departemen Proyek</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F7F5F1;
+    --card: #FFFFFF;
+    --ink: #24262B;
+    --muted: #6B7280;
+    --line: #E7E3DA;
+    --accent: #1E6F5C;
+    --accent-soft: #E4F0EC;
+    --warn: #C77D22;
+    --warn-soft: #FBEEE0;
+    --danger: #B3261E;
+    --danger-soft: #FBEAE8;
+    --good: #2F855A;
+    --good-soft: #E9F5EE;
+    --sidebar: #1B1D21;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  h1, h2, h3, .display {
+    font-family: 'Space Grotesk', sans-serif;
+  }
+  .layout { display: flex; min-height: 100vh; }
+
+  /* SIDEBAR */
+  .sidebar {
+    width: 240px;
+    background: var(--sidebar);
+    color: #F5F5F4;
+    padding: 28px 16px;
+    flex-shrink: 0;
+  }
+  .sidebar .brand {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    padding: 0 12px 24px;
+    letter-spacing: -0.01em;
+  }
+  .sidebar .brand span { color: var(--accent); }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 12px;
+    border-radius: 10px;
+    color: #C9CAD1;
+    cursor: pointer;
+    margin-bottom: 4px;
+    font-size: 14.5px;
+    font-weight: 500;
+    transition: background .15s;
+  }
+  .nav-item:hover { background: #2A2D33; color: #fff; }
+  .nav-item.active { background: var(--accent); color: #fff; }
+  .nav-item .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .6; }
+
+  /* MAIN */
+  .main { flex: 1; padding: 36px 44px; max-width: 1200px; }
+  .page { display: none; }
+  .page.active { display: block; }
+
+  .greeting-date { color: var(--muted); font-size: 14px; margin-bottom: 2px; }
+  .greeting-title { font-size: 26px; font-weight: 700; margin: 0 0 28px; }
+
+  /* STAT CARDS */
+  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 32px; }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 22px;
+  }
+  .stat-card .label { font-size: 13px; color: var(--muted); font-weight: 500; margin-bottom: 8px; }
+  .stat-card .value { font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; }
+  .stat-card.danger { background: var(--danger-soft); border-color: #F3D3CF; }
+  .stat-card.danger .value { color: var(--danger); }
+
+  /* SECTIONS */
+  .section { margin-bottom: 32px; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
+  .section-head h2 { font-size: 17px; margin: 0; }
+  .section-head a { color: var(--accent); font-size: 13.5px; font-weight: 600; text-decoration: none; cursor: pointer; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .panel h3 { font-size: 14px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+  .badge-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .badge-dot.good { background: var(--good); }
+  .badge-dot.danger { background: var(--danger); }
+
+  .mini-row { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+  .mini-row:last-child { border-bottom: none; }
+  .mini-row .top { display: flex; justify-content: space-between; font-weight: 600; }
+  .mini-row .sub { color: var(--muted); margin-top: 2px; }
+  .empty-note { color: var(--muted); font-size: 13px; padding: 8px 0; }
+
+  .update-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .update-item:last-child { border-bottom: none; }
+  .status-pill {
+    font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent); white-space: nowrap; height: fit-content;
+  }
+  .status-pill.finish { background: var(--good-soft); color: var(--good); }
+  .status-pill.hold { background: var(--danger-soft); color: var(--danger); }
+  .update-body .title { font-weight: 600; font-size: 14px; }
+  .update-body .meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+  .update-body .ket { font-size: 12.5px; color: var(--muted); margin-top: 3px; font-style: italic; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { text-align: left; color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  td { padding: 10px 10px; border-bottom: 1px solid var(--line); }
+  tr:last-child td { border-bottom: none; }
+  .days-badge { font-weight: 700; }
+  .days-badge.late { color: var(--danger); }
+  .days-badge.soon { color: var(--warn); }
+
+  /* FORMS */
+  .form-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 26px; max-width: 560px; }
+  label { display: block; font-size: 13px; font-weight: 600; margin: 16px 0 6px; }
+  label:first-child { margin-top: 0; }
+  select, input[type=date], input[type=text], textarea {
+    width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
+    font-family: 'Inter', sans-serif; font-size: 14px; background: #FCFBF9;
+  }
+  textarea { resize: vertical; min-height: 70px; }
+  button.primary {
+    margin-top: 22px; background: var(--accent); color: #fff; border: none;
+    padding: 12px 20px; border-radius: 9px; font-weight: 600; font-size: 14px; cursor: pointer;
+  }
+  button.primary:hover { opacity: .92; }
+  .form-msg { margin-top: 12px; font-size: 13.5px; }
+  .form-msg.ok { color: var(--good); }
+  .form-msg.err { color: var(--danger); }
+
+  .toolbar { display: flex; gap: 10px; margin-bottom: 18px; }
+  .toolbar input, .toolbar select { max-width: 240px; }
+  .table-wrap { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 8px 18px; }
+
+  .settings-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .settings-row:last-child { border-bottom: none; }
+  .settings-row .k { font-weight: 600; font-size: 14px; }
+  .settings-row .v { color: var(--muted); font-size: 14px; }
+  a.btn-link { background: var(--accent); color: #fff; padding: 9px 16px; border-radius: 8px; text-decoration: none; font-size: 13.5px; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="layout">
+  <div class="sidebar">
+    <div class="brand">Proyek<span>.</span>Hub</div>
+    <div class="nav-item active" data-page="dashboard"><span class="dot"></span> Dashboard</div>
+    <div class="nav-item" data-page="input"><span class="dot"></span> Input Progress</div>
+    <div class="nav-item" data-page="detail"><span class="dot"></span> Detail Project</div>
+    <div class="nav-item" data-page="settings"><span class="dot"></span> Pengaturan</div>
+  </div>
+
+  <div class="main">
+
+    <!-- ================= DASHBOARD ================= -->
+    <div class="page active" id="page-dashboard">
+      <div class="greeting-date" id="greet-date">Memuat tanggal...</div>
+      <div class="greeting-title" id="greet-title">Memuat sapaan...</div>
+
+      <div class="stat-grid" id="stat-grid">
+        <div class="stat-card"><div class="label">Total Proyek</div><div class="value" id="stat-total">-</div></div>
+        <div class="stat-card"><div class="label">Selesai</div><div class="value" id="stat-selesai">-</div></div>
+        <div class="stat-card"><div class="label">Sedang Berjalan</div><div class="value" id="stat-berjalan">-</div></div>
+        <div class="stat-card danger"><div class="label">Tertunda</div><div class="value" id="stat-tertunda">-</div></div>
+      </div>
+
+      <div class="section">
+        <div class="section-head"><h2>Sorotan Pencapaian & Masalah Baru (7 hari terakhir)</h2></div>
+        <div class="two-col">
+          <div class="panel">
+            <h3><span class="badge-dot good"></span> Pencapaian</h3>
+            <div id="list-pencapaian"></div>
+          </div>
+          <div class="panel">
+            <h3><span class="badge-dot danger"></span> Masalah Baru</h3>
+            <div id="list-masalah"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-head">
+          <h2>Update Progress Terbaru</h2>
+          <a data-page="detail">Lihat semua update progress →</a>
+        </div>
+        <div class="panel" id="list-update"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-head"><h2>Radar Deadline — Top 10 Perlu Diperhatikan</h2></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Cabang</th><th>Pekerjaan</th><th>Status</th><th>Sisa / Terlambat</th></tr></thead>
+            <tbody id="table-radar"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= INPUT PROGRESS ================= -->
+    <div class="page" id="page-input">
+      <h1>Input Progress</h1>
+      <div class="form-card">
+        <label>Tanggal Input Progress</label>
+        <input type="date" id="inp-tanggal">
+
+        <label>Nama Toko / Cabang</label>
+        <select id="inp-cabang"><option value="">Pilih cabang...</option></select>
+
+        <label>Jenis Pekerjaan / Proyek</label>
+        <select id="inp-item" disabled><option value="">Pilih cabang dulu...</option></select>
+
+        <label>Update Kategori / Tahapan</label>
+        <select id="inp-status"><option value="">Pilih tahapan...</option></select>
+
+        <label>Keterangan</label>
+        <textarea id="inp-keterangan" placeholder="Info tambahan (opsional)"></textarea>
+
+        <button class="primary" id="btn-submit">Simpan Progress</button>
+        <div class="form-msg" id="form-msg"></div>
+      </div>
+    </div>
+
+    <!-- ================= DETAIL PROJECT ================= -->
+    <div class="page" id="page-detail">
+      <h1>Detail Project</h1>
+      <div class="toolbar">
+        <input type="text" id="filter-search" placeholder="Cari nama cabang...">
+        <select id="filter-sort">
+          <option value="terbaru">Urutkan: Terbaru</option>
+          <option value="status">Urutkan: Status</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tanggal</th><th>Cabang</th><th>Pekerjaan</th><th>Status</th><th>Keterangan</th></tr></thead>
+          <tbody id="table-detail"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ================= PENGATURAN ================= -->
+    <div class="page" id="page-settings">
+      <h1>Pengaturan</h1>
+      <div class="form-card">
+        <div class="settings-row"><div class="k">Judul Aplikasi</div><div class="v" id="set-title">-</div></div>
+        <div class="settings-row"><div class="k">Zona Waktu</div><div class="v" id="set-tz">-</div></div>
+        <div class="settings-row">
+          <div class="k">Database Spreadsheet</div>
+          <a class="btn-link" id="set-link" href="#" target="_blank">Buka Spreadsheet →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   GANTI URL INI dengan Web App URL Apps Script kamu
+   (lihat Tutorial Langkah 5)
+============================================================ */
+const API_URL = 'https://script.google.com/macros/s/AKfycbyjJLTgnQ7IIh1BgKbj7p9e2Vv5P5zJzRJpuQdICw4tF8Igo4sXjYlut3fIi0kH7y2IBw/exec';
+
+let MASTER_DATA_CACHE = [];
+
+// ---------- NAVIGASI ----------
+document.querySelectorAll('[data-page]').forEach(el => {
+  el.addEventListener('click', () => goToPage(el.dataset.page));
+});
+function goToPage(name) {
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.page === name));
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  if (name === 'detail') loadDetailProject();
+  if (name === 'input') loadInputForm();
+  if (name === 'settings') loadSettings();
+}
+
+// ---------- SAMBUTAN + TANGGAL ----------
+function renderGreeting() {
+  const now = new Date();
+  const hour = now.getHours();
+  let sapa = 'Selamat malam';
+  if (hour >= 4 && hour < 11) sapa = 'Selamat pagi';
+  else if (hour >= 11 && hour < 15) sapa = 'Selamat siang';
+  else if (hour >= 15 && hour < 18) sapa = 'Selamat sore';
+  const tgl = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  document.getElementById('greet-date').textContent = tgl;
+  document.getElementById('greet-title').textContent = sapa + ', tim Departemen Proyek 👋';
+}
+
+// ---------- FETCH HELPER ----------
+async function apiGet(action, params = '') {
+  const res = await fetch(`${API_URL}?action=${action}${params}`);
+  return res.json();
+}
+async function apiPost(body) {
+  const res = await fetch(API_URL, { method: 'POST', body: JSON.stringify(body) });
+  return res.json();
+}
+
+// ---------- DASHBOARD ----------
+async function loadDashboard() {
+  const data = await apiGet('dashboard');
+  if (data.error) return console.error(data.error);
+
+  document.getElementById('stat-total').textContent = data.total;
+  document.getElementById('stat-selesai').textContent = data.selesai;
+  document.getElementById('stat-berjalan').textContent = data.berjalan;
+  document.getElementById('stat-tertunda').textContent = data.tertunda;
+
+  renderMiniList('list-pencapaian', data.pencapaian, 'good');
+  renderMiniList('list-masalah', data.masalahBaru, 'danger');
+  renderUpdateList(data.updateTerbaru);
+  renderRadarTable(data.radar);
+}
+
+function renderMiniList(elId, items, type) {
+  const el = document.getElementById(elId);
+  if (!items || items.length === 0) {
+    el.innerHTML = '<div class="empty-note">Belum ada dalam 7 hari terakhir.</div>';
+    return;
+  }
+  el.innerHTML = items.map(it => `
+    <div class="mini-row">
+      <div class="top"><span>${it.cabang}</span></div>
+      <div class="sub">${it.item} — ${it.status}</div>
+    </div>
+  `).join('');
+}
+
+function renderUpdateList(items) {
+  const el = document.getElementById('list-update');
+  if (!items || items.length === 0) {
+    el.innerHTML = '<div class="empty-note">Belum ada update progress.</div>';
+    return;
+  }
+  el.innerHTML = items.map(it => `
+    <div class="update-item">
+      <span class="status-pill ${pillClass(it.status)}">${it.status}</span>
+      <div class="update-body">
+        <div class="title">${it.cabang} — ${it.item}</div>
+        <div class="meta">${formatDate(it.tanggal)}</div>
+        ${it.keterangan ? `<div class="ket">"${it.keterangan}"</div>` : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderRadarTable(items) {
+  const el = document.getElementById('table-radar');
+  if (!items || items.length === 0) {
+    el.innerHTML = '<tr><td colspan="4" class="empty-note">Tidak ada proyek mendekati target.</td></tr>';
+    return;
+  }
+  el.innerHTML = items.map(it => {
+    const badge = it.terlambat
+      ? `<span class="days-badge late">Terlambat ${Math.abs(it.sisaHari)} hari</span>`
+      : `<span class="days-badge ${it.sisaHari <= 7 ? 'soon' : ''}">${it.sisaHari} hari lagi</span>`;
+    return `<tr><td>${it.cabang}</td><td>${it.item}</td><td><span class="status-pill ${pillClass(it.status)}">${it.status}</span></td><td>${badge}</td></tr>`;
+  }).join('');
+}
+
+function pillClass(status) {
+  if (status === 'Finish') return 'finish';
+  if (status === 'On Hold') return 'hold';
+  return '';
+}
+function formatDate(d) {
+  if (!d) return '-';
+  return new Date(d).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+// ---------- INPUT PROGRESS ----------
+async function loadInputForm() {
+  document.getElementById('inp-tanggal').value = new Date().toISOString().slice(0, 10);
+
+  const cabangList = await apiGet('cabanglist');
+  const cabangSelect = document.getElementById('inp-cabang');
+  cabangSelect.innerHTML = '<option value="">Pilih cabang...</option>' +
+    cabangList.map(c => `<option value="${c.cabang}">${c.cabang} (${c.regional})</option>`).join('');
+
+  const statusList = await apiGet('statuslist');
+  const statusSelect = document.getElementById('inp-status');
+  statusSelect.innerHTML = '<option value="">Pilih tahapan...</option>' +
+    statusList.map(s => `<option value="${s}">${s}</option>`).join('');
+}
+
+document.getElementById('inp-cabang').addEventListener('change', async (e) => {
+  const itemSelect = document.getElementById('inp-item');
+  const cabang = e.target.value;
+  if (!cabang) {
+    itemSelect.innerHTML = '<option value="">Pilih cabang dulu...</option>';
+    itemSelect.disabled = true;
+    return;
+  }
+  itemSelect.innerHTML = '<option value="">Memuat...</option>';
+  const items = await apiGet('itemlist', '&cabang=' + encodeURIComponent(cabang));
+  itemSelect.disabled = false;
+  itemSelect.innerHTML = '<option value="">Pilih jenis pekerjaan...</option>' +
+    items.map(it => `<option value="${it.id}">${it.item} (${it.lingkup}) — saat ini: ${it.statusSekarang || 'belum ada status'}</option>`).join('');
+});
+
+document.getElementById('btn-submit').addEventListener('click', async () => {
+  const msg = document.getElementById('form-msg');
+  const id = document.getElementById('inp-item').value;
+  const status = document.getElementById('inp-status').value;
+  const tanggal = document.getElementById('inp-tanggal').value;
+  const keterangan = document.getElementById('inp-keterangan').value;
+
+  if (!id || !status) {
+    msg.textContent = 'Cabang, jenis pekerjaan, dan tahapan wajib diisi.';
+    msg.className = 'form-msg err';
+    return;
+  }
+  msg.textContent = 'Menyimpan...';
+  msg.className = 'form-msg';
+
+  const res = await apiPost({ action: 'inputProgress', id, tanggal, status, keterangan });
+  if (res.error) {
+    msg.textContent = 'Gagal: ' + res.error;
+    msg.className = 'form-msg err';
+  } else {
+    msg.textContent = 'Progress berhasil disimpan ✓';
+    msg.className = 'form-msg ok';
+    document.getElementById('inp-keterangan').value = '';
+  }
+});
+
+// ---------- DETAIL PROJECT ----------
+async function loadDetailProject() {
+  MASTER_DATA_CACHE = await apiGet('masterdata');
+  renderDetailTable();
+}
+document.getElementById('filter-search').addEventListener('input', renderDetailTable);
+document.getElementById('filter-sort').addEventListener('change', renderDetailTable);
+
+function renderDetailTable() {
+  const search = document.getElementById('filter-search').value.toLowerCase();
+  const sortBy = document.getElementById('filter-sort').value;
+
+  let rows = MASTER_DATA_CACHE.filter(r => r['Item Pekerjaan']);
+  if (search) rows = rows.filter(r => (r['Cabang'] || '').toLowerCase().includes(search));
+
+  if (sortBy === 'status') {
+    rows = rows.slice().sort((a, b) => (a['Status Terkini'] || '').localeCompare(b['Status Terkini'] || ''));
+  } else {
+    rows = rows.slice().sort((a, b) => new Date(b['Tanggal Update Terakhir'] || 0) - new Date(a['Tanggal Update Terakhir'] || 0));
+  }
+
+  const el = document.getElementById('table-detail');
+  if (rows.length === 0) {
+    el.innerHTML = '<tr><td colspan="5" class="empty-note">Tidak ada data ditemukan.</td></tr>';
+    return;
+  }
+  el.innerHTML = rows.map(r => `
+    <tr>
+      <td>${formatDate(r['Tanggal Update Terakhir'])}</td>
+      <td>${r['Cabang']}</td>
+      <td>${r['Item Pekerjaan']}</td>
+      <td><span class="status-pill ${pillClass(r['Status Terkini'])}">${r['Status Terkini'] || '-'}</span></td>
+      <td>${r['Keterangan Terakhir'] || '-'}</td>
+    </tr>
+  `).join('');
+}
+
+// ---------- PENGATURAN ----------
+async function loadSettings() {
+  const s = await apiGet('settings');
+  document.getElementById('set-title').textContent = s['Judul Aplikasi'] || '-';
+  document.getElementById('set-tz').textContent = s['Zona Waktu'] || '-';
+  document.getElementById('set-link').href = s['spreadsheetUrl'] || '#';
+}
+
+// ---------- INIT ----------
+renderGreeting();
+loadDashboard();
+</script>
+</body>
+</html>
