@@ -245,23 +245,15 @@
         <div class="section-head">
           <h2>Radar Deadline & Sorotan Status</h2>
         </div>
-        <div class="bottom-grid">
-          <div>
-            <div class="section-head" style="margin-bottom:8px;">
-              <h3 style="font-size:13.5px;display:flex;align-items:center;gap:8px;"><span class="badge-dot accent"></span> Radar Deadline</h3>
-              <a id="btn-radar-all">Lihat semua →</a>
-            </div>
-            <div class="panel">
-              <table class="radar-table">
-                <thead><tr><th>Cabang</th><th>Pekerjaan</th><th>Status</th><th>Keterangan</th></tr></thead>
-                <tbody id="table-radar"></tbody>
-              </table>
-            </div>
-          </div>
-          <div class="panel">
-            <h3><span class="badge-dot good"></span> Baru Selesai</h3>
-            <div id="list-pencapaian"></div>
-          </div>
+        <div class="section-head" style="margin-bottom:8px;">
+          <h3 style="font-size:13.5px;display:flex;align-items:center;gap:8px;"><span class="badge-dot accent"></span> Radar Deadline</h3>
+          <a id="btn-radar-all">Lihat semua →</a>
+        </div>
+        <div class="panel">
+          <table class="radar-table">
+            <thead><tr><th>Cabang</th><th>Pekerjaan</th><th>Status</th><th>Keterangan</th></tr></thead>
+            <tbody id="table-radar"></tbody>
+          </table>
         </div>
       </div>
     </div>
@@ -391,7 +383,6 @@ async function loadDashboard() {
   document.getElementById('stat-berjalan').textContent = data.berjalan;
   document.getElementById('stat-tertunda').textContent = data.tertunda;
 
-  renderMiniList('list-pencapaian', data.pencapaian);
   renderUpdateList(data.updateTerbaru);
   renderRadarTable(data.radarPreview);
 }
