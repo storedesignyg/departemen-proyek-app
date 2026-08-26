@@ -3,16 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Departemen Proyek</title>
+<title>Data Proyek Store Design</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #F7F5F1;
+    --bg: #FFFFFF;
     --card: #FFFFFF;
+    --card-alt: #F7F8FA;
     --ink: #24262B;
     --muted: #6B7280;
-    --line: #E7E3DA;
+    --line: #E7E8EB;
     --accent: #1E6F5C;
     --accent-soft: #E4F0EC;
     --warn: #C77D22;
@@ -21,7 +22,6 @@
     --danger-soft: #FBEAE8;
     --good: #2F855A;
     --good-soft: #E9F5EE;
-    --sidebar: #1B1D21;
   }
   * { box-sizing: border-box; }
   body {
@@ -30,119 +30,116 @@
     background: var(--bg);
     color: var(--ink);
   }
-  h1, h2, h3 {
-    font-family: 'Inter', sans-serif;
-  }
-  .brand, .stat-card .value {
-    font-family: 'Space Grotesk', sans-serif;
-  }
-  .layout { display: flex; min-height: 100vh; }
+  h1, h2, h3 { font-family: 'Inter', sans-serif; margin: 0; }
+  .brand, .stat-value { font-family: 'Space Grotesk', sans-serif; }
 
-  /* SIDEBAR */
-  .sidebar {
-    width: 240px;
-    background: var(--sidebar);
-    color: #F5F5F4;
-    padding: 28px 16px;
-    flex-shrink: 0;
+  /* TOPBAR */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 40px; border-bottom: 1px solid var(--line);
+    position: sticky; top: 0; background: #fff; z-index: 30;
   }
-  .sidebar .brand {
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 700;
-    font-size: 18px;
-    padding: 0 12px 24px;
-    letter-spacing: -0.01em;
-  }
-  .sidebar .brand span { color: var(--accent); }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14.5px; line-height: 1.2; }
+  .brand span { color: var(--ink); }
+  .topnav { display: flex; gap: 4px; background: var(--card-alt); padding: 5px; border-radius: 999px; }
   .nav-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 11px 12px;
-    border-radius: 10px;
-    color: #C9CAD1;
-    cursor: pointer;
-    margin-bottom: 4px;
-    font-size: 14.5px;
-    font-weight: 500;
-    transition: background .15s;
+    padding: 9px 18px; border-radius: 999px; color: var(--muted); cursor: pointer;
+    font-size: 13.5px; font-weight: 600; transition: background .15s, color .15s; white-space: nowrap;
   }
-  .nav-item:hover { background: #2A2D33; color: #fff; }
+  .nav-item:hover { color: var(--ink); }
   .nav-item.active { background: var(--accent); color: #fff; }
-  .nav-item .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .6; }
 
   /* MAIN */
-  .main { flex: 1; padding: 36px 44px; max-width: 1200px; }
+  .main { max-width: 1180px; margin: 0 auto; padding: 32px 40px 60px; }
   .page { display: none; }
   .page.active { display: block; }
 
   .greeting-date { color: var(--muted); font-size: 14px; margin-bottom: 2px; }
-  .greeting-title { font-size: 26px; font-weight: 700; margin: 0 0 28px; }
+  .greeting-title { font-size: 25px; font-weight: 700; margin: 0 0 26px; }
 
-  /* STAT CARDS */
-  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 32px; }
-  .stat-card {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 20px 22px;
-  }
-  .stat-card .label { font-size: 13px; color: var(--muted); font-weight: 500; margin-bottom: 8px; }
-  .stat-card .value { font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; }
-  .stat-card.danger { background: var(--danger-soft); border-color: #F3D3CF; }
-  .stat-card.danger .value { color: var(--danger); }
-
-  /* SECTIONS */
   .section { margin-bottom: 32px; }
   .section-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
-  .section-head h2 { font-size: 17px; margin: 0; }
+  .section-head h2 { font-size: 16.5px; }
   .section-head a { color: var(--accent); font-size: 13.5px; font-weight: 600; text-decoration: none; cursor: pointer; }
 
-  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .panel {
-    background: var(--card);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 18px 20px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    padding: 18px 20px; box-shadow: 0 1px 3px rgba(20,20,20,.04);
   }
   .panel h3 { font-size: 14px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
   .badge-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
   .badge-dot.good { background: var(--good); }
   .badge-dot.danger { background: var(--danger); }
-
-  .mini-row { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
-  .mini-row:last-child { border-bottom: none; }
-  .mini-row .top { display: flex; justify-content: space-between; font-weight: 600; }
-  .mini-row .sub { color: var(--muted); margin-top: 2px; }
+  .badge-dot.accent { background: var(--accent); }
   .empty-note { color: var(--muted); font-size: 13px; padding: 8px 0; }
 
-  .update-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  /* DASHBOARD TOP: update terbaru + ringkasan */
+  .dash-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; margin-bottom: 32px; align-items: start; }
+  .summary-stack { display: flex; flex-direction: column; gap: 12px; }
+  .stat-row {
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    padding: 16px 18px; display: flex; justify-content: space-between; align-items: center;
+    cursor: pointer; box-shadow: 0 1px 3px rgba(20,20,20,.04); transition: box-shadow .15s, transform .15s;
+  }
+  .stat-row:hover { box-shadow: 0 4px 16px rgba(20,20,20,.08); transform: translateY(-1px); }
+  .stat-row .label { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+  .stat-value { font-size: 24px; font-weight: 700; }
+  .stat-row.danger { background: var(--danger-soft); border-color: #F3D3CF; }
+  .stat-row.danger .stat-value { color: var(--danger); }
+
+  /* THREE COLUMN BOTTOM ROW */
+  .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+
+  .mini-row { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+  .mini-row:last-child { border-bottom: none; }
+  .mini-row .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 3px; }
+  .mini-row .sub { color: var(--muted); font-size: 12.5px; }
+  .kode-tag { font-weight: 700; background: var(--card-alt); padding: 2px 8px; border-radius: 6px; font-size: 11.5px; }
+
+  .update-item { padding: 12px 0; border-bottom: 1px solid var(--line); }
   .update-item:last-child { border-bottom: none; }
+  .update-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
   .status-pill {
-    font-size: 11.5px; font-weight: 600; padding: 3px 9px; border-radius: 999px;
-    background: var(--accent-soft); color: var(--accent); white-space: nowrap; height: fit-content;
+    font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent); white-space: nowrap;
   }
   .status-pill.finish { background: var(--good-soft); color: var(--good); }
   .status-pill.hold { background: var(--danger-soft); color: var(--danger); }
-  .update-body .title { font-weight: 600; font-size: 14px; }
-  .update-body .meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
-  .update-body .ket { font-size: 12.5px; color: var(--muted); margin-top: 3px; font-style: italic; }
+  .update-date { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+  .update-kode { font-weight: 700; font-size: 13px; margin-top: 7px; }
+  .update-item-name { font-size: 12.5px; color: var(--muted); margin-top: 1px; }
+  .update-ket { font-size: 12px; color: var(--muted); margin-top: 4px; font-style: italic; }
+
+  .radar-badge { font-size: 12px; font-weight: 700; }
+  .radar-badge.late { color: var(--danger); }
+  .radar-badge.soon { color: var(--warn); }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; background: rgba(20,20,20,.45);
+    align-items: center; justify-content: center; z-index: 50; padding: 24px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box { background: #fff; border-radius: 16px; max-width: 560px; width: 100%; max-height: 80vh; display: flex; flex-direction: column; overflow: hidden; }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; border-bottom: 1px solid var(--line); }
+  .modal-head h3 { font-size: 16px; }
+  .modal-close { cursor: pointer; border: none; background: var(--card-alt); width: 28px; height: 28px; border-radius: 50%; font-size: 15px; color: var(--muted); }
+  .modal-body { padding: 8px 22px; overflow-y: auto; }
+  .modal-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; gap: 12px; }
+  .modal-row:last-child { border-bottom: none; }
 
   table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
   th { text-align: left; color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; padding: 8px 10px; border-bottom: 1px solid var(--line); }
   td { padding: 10px 10px; border-bottom: 1px solid var(--line); }
   tr:last-child td { border-bottom: none; }
-  .days-badge { font-weight: 700; }
-  .days-badge.late { color: var(--danger); }
-  .days-badge.soon { color: var(--warn); }
 
   /* FORMS */
-  .form-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 26px; max-width: 560px; }
+  .form-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 26px; max-width: 560px; box-shadow: 0 1px 3px rgba(20,20,20,.04); }
   label { display: block; font-size: 13px; font-weight: 600; margin: 16px 0 6px; }
   label:first-child { margin-top: 0; }
   select, input[type=date], input[type=text], textarea {
     width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
-    font-family: 'Inter', sans-serif; font-size: 14px; background: #FCFBF9;
+    font-family: 'Inter', sans-serif; font-size: 14px; background: #FCFCFC;
   }
   textarea { resize: vertical; min-height: 70px; }
   button.primary {
@@ -156,139 +153,173 @@
 
   .toolbar { display: flex; gap: 10px; margin-bottom: 18px; }
   .toolbar input, .toolbar select { max-width: 240px; }
-  .table-wrap { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 8px 18px; }
+  .table-wrap { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 8px 18px; box-shadow: 0 1px 3px rgba(20,20,20,.04); }
 
   .settings-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
   .settings-row:last-child { border-bottom: none; }
   .settings-row .k { font-weight: 600; font-size: 14px; }
   .settings-row .v { color: var(--muted); font-size: 14px; }
   a.btn-link { background: var(--accent); color: #fff; padding: 9px 16px; border-radius: 8px; text-decoration: none; font-size: 13.5px; font-weight: 600; }
+
+  @media (max-width: 900px) {
+    .dash-grid, .three-col { grid-template-columns: 1fr; }
+    .topbar { flex-direction: column; gap: 12px; padding: 16px 20px; }
+  }
 </style>
 </head>
 <body>
 
-<div class="layout">
-  <div class="sidebar">
-    <div class="brand">Proyek<span>.</span>Hub</div>
-    <div class="nav-item active" data-page="dashboard"><span class="dot"></span> Dashboard</div>
-    <div class="nav-item" data-page="input"><span class="dot"></span> Input Progress</div>
-    <div class="nav-item" data-page="detail"><span class="dot"></span> Detail Project</div>
-    <div class="nav-item" data-page="settings"><span class="dot"></span> Pengaturan</div>
+<div class="topbar">
+  <div class="brand">
+    <svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="3" y="3" width="26" height="26" rx="6" fill="#1E6F5C"/>
+      <path d="M9 21L14 11L18 18L21 13L23 21" stroke="#F5F5F4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="14" cy="11" r="1.4" fill="#F5F5F4"/>
+      <circle cx="23" cy="13" r="1.4" fill="#F5F5F4"/>
+    </svg>
+    <span>Store Design<br>Hub</span>
   </div>
+  <nav class="topnav">
+    <div class="nav-item active" data-page="dashboard">Dashboard</div>
+    <div class="nav-item" data-page="input">Input Progress</div>
+    <div class="nav-item" data-page="detail">Detail Project</div>
+    <div class="nav-item" data-page="settings">Pengaturan</div>
+  </nav>
+</div>
 
-  <div class="main">
+<div class="main">
 
-    <!-- ================= DASHBOARD ================= -->
-    <div class="page active" id="page-dashboard">
-      <div class="greeting-date" id="greet-date">Memuat tanggal...</div>
-      <div class="greeting-title" id="greet-title">Memuat sapaan...</div>
+  <!-- ================= DASHBOARD ================= -->
+  <div class="page active" id="page-dashboard">
+    <div class="greeting-date" id="greet-date">Memuat tanggal...</div>
+    <div class="greeting-title" id="greet-title">Memuat sapaan...</div>
 
-      <div class="stat-grid" id="stat-grid">
-        <div class="stat-card"><div class="label">Total Proyek</div><div class="value" id="stat-total">-</div></div>
-        <div class="stat-card"><div class="label">Selesai</div><div class="value" id="stat-selesai">-</div></div>
-        <div class="stat-card"><div class="label">Sedang Berjalan</div><div class="value" id="stat-berjalan">-</div></div>
-        <div class="stat-card danger"><div class="label">Tertunda</div><div class="value" id="stat-tertunda">-</div></div>
-      </div>
-
-      <div class="section">
-        <div class="section-head"><h2>Sorotan Perubahan Status (7 hari terakhir)</h2></div>
-        <div class="two-col">
-          <div class="panel">
-            <h3><span class="badge-dot good"></span> Baru Selesai</h3>
-            <div id="list-pencapaian"></div>
-          </div>
-          <div class="panel">
-            <h3><span class="badge-dot danger"></span> Perlu Tindak Lanjut</h3>
-            <div id="list-masalah"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="section">
+    <div class="dash-grid">
+      <div>
         <div class="section-head">
           <h2>Update Progress Terbaru</h2>
-          <a data-page="detail">Lihat semua update progress →</a>
+          <a data-page="detail">Lihat semua →</a>
         </div>
         <div class="panel" id="list-update"></div>
       </div>
-
-      <div class="section">
-        <div class="section-head"><h2>Radar Deadline — Top 10</h2></div>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>Cabang</th><th>Pekerjaan</th><th>Status</th><th>Sisa / Terlambat</th></tr></thead>
-            <tbody id="table-radar"></tbody>
-          </table>
+      <div>
+        <div class="section-head"><h2>Ringkasan Proyek</h2></div>
+        <div class="summary-stack">
+          <div class="stat-row" data-cat="total" data-title="Total Proyek">
+            <span class="label"><span class="badge-dot accent"></span> Total Proyek</span>
+            <span class="stat-value" id="stat-total">-</span>
+          </div>
+          <div class="stat-row" data-cat="selesai" data-title="Proyek Selesai">
+            <span class="label"><span class="badge-dot good"></span> Selesai</span>
+            <span class="stat-value" id="stat-selesai">-</span>
+          </div>
+          <div class="stat-row" data-cat="berjalan" data-title="Proyek Sedang Berjalan">
+            <span class="label"><span class="badge-dot accent"></span> Sedang Berjalan</span>
+            <span class="stat-value" id="stat-berjalan">-</span>
+          </div>
+          <div class="stat-row danger" data-cat="tertunda" data-title="Proyek Tertunda">
+            <span class="label"><span class="badge-dot danger"></span> Tertunda</span>
+            <span class="stat-value" id="stat-tertunda">-</span>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- ================= INPUT PROGRESS ================= -->
-    <div class="page" id="page-input">
-      <h1>Input Progress</h1>
-      <div class="form-card">
-        <label>Tanggal Input Progress</label>
-        <input type="date" id="inp-tanggal">
-
-        <label>Nama Toko / Cabang</label>
-        <select id="inp-cabang"><option value="">Pilih cabang...</option></select>
-
-        <label>Jenis Pekerjaan / Proyek</label>
-        <select id="inp-item" disabled><option value="">Pilih cabang dulu...</option></select>
-
-        <label>Update Kategori / Tahapan</label>
-        <select id="inp-status"><option value="">Pilih tahapan...</option></select>
-
-        <label>Keterangan</label>
-        <textarea id="inp-keterangan" placeholder="Info tambahan (opsional)"></textarea>
-
-        <button class="primary" id="btn-submit">Simpan Progress</button>
-        <div class="form-msg" id="form-msg"></div>
-      </div>
-    </div>
-
-    <!-- ================= DETAIL PROJECT ================= -->
-    <div class="page" id="page-detail">
-      <h1>Detail Project</h1>
-      <div class="toolbar">
-        <input type="text" id="filter-search" placeholder="Cari nama cabang...">
-        <select id="filter-sort">
-          <option value="terbaru">Urutkan: Terbaru</option>
-          <option value="status">Urutkan: Status</option>
-        </select>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Tanggal</th><th>Cabang</th><th>Pekerjaan</th><th>Status</th><th>Keterangan</th></tr></thead>
-          <tbody id="table-detail"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <!-- ================= PENGATURAN ================= -->
-    <div class="page" id="page-settings">
-      <h1>Pengaturan</h1>
-      <div class="form-card">
-        <div class="settings-row"><div class="k">Judul Aplikasi</div><div class="v" id="set-title">-</div></div>
-        <div class="settings-row"><div class="k">Zona Waktu</div><div class="v" id="set-tz">-</div></div>
-        <div class="settings-row">
-          <div class="k">Database Spreadsheet</div>
-          <a class="btn-link" id="set-link" href="#" target="_blank">Buka Spreadsheet →</a>
+    <div class="section">
+      <div class="section-head"><h2>Radar Deadline & Sorotan Status</h2></div>
+      <div class="three-col">
+        <div class="panel">
+          <h3><span class="badge-dot accent"></span> Radar Deadline — Top 10</h3>
+          <div id="list-radar"></div>
+        </div>
+        <div class="panel">
+          <h3><span class="badge-dot danger"></span> Perlu Tindak Lanjut</h3>
+          <div id="list-masalah"></div>
+        </div>
+        <div class="panel">
+          <h3><span class="badge-dot good"></span> Baru Selesai</h3>
+          <div id="list-pencapaian"></div>
         </div>
       </div>
     </div>
-
   </div>
+
+  <!-- ================= MODAL LIST ================= -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modal-title">Detail</h3>
+        <button class="modal-close" id="modal-close">✕</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ================= INPUT PROGRESS ================= -->
+  <div class="page" id="page-input">
+    <h1 style="font-size:22px;font-weight:700;margin-bottom:20px;">Input Progress</h1>
+    <div class="form-card">
+      <label>Tanggal Input Progress</label>
+      <input type="date" id="inp-tanggal">
+
+      <label>Kode Cabang</label>
+      <select id="inp-cabang"><option value="">Pilih kode cabang...</option></select>
+
+      <label>Jenis Pekerjaan / Proyek</label>
+      <select id="inp-item" disabled><option value="">Pilih cabang dulu...</option></select>
+
+      <label>Update Kategori / Tahapan</label>
+      <select id="inp-status"><option value="">Pilih tahapan...</option></select>
+
+      <label>Keterangan</label>
+      <textarea id="inp-keterangan" placeholder="Info tambahan (opsional)"></textarea>
+
+      <button class="primary" id="btn-submit">Simpan Progress</button>
+      <div class="form-msg" id="form-msg"></div>
+    </div>
+  </div>
+
+  <!-- ================= DETAIL PROJECT ================= -->
+  <div class="page" id="page-detail">
+    <h1 style="font-size:22px;font-weight:700;margin-bottom:20px;">Detail Project</h1>
+    <div class="toolbar">
+      <input type="text" id="filter-search" placeholder="Cari kode cabang...">
+      <select id="filter-sort">
+        <option value="terbaru">Urutkan: Terbaru</option>
+        <option value="status">Urutkan: Status</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Tanggal</th><th>Cabang</th><th>Pekerjaan</th><th>Status Progress</th><th>Keterangan</th></tr></thead>
+        <tbody id="table-detail"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ================= PENGATURAN ================= -->
+  <div class="page" id="page-settings">
+    <h1 style="font-size:22px;font-weight:700;margin-bottom:20px;">Pengaturan</h1>
+    <div class="form-card">
+      <div class="settings-row"><div class="k">Judul Aplikasi</div><div class="v" id="set-title">-</div></div>
+      <div class="settings-row"><div class="k">Zona Waktu</div><div class="v" id="set-tz">-</div></div>
+      <div class="settings-row">
+        <div class="k">Database Spreadsheet</div>
+        <a class="btn-link" id="set-link" href="#" target="_blank">Buka Spreadsheet →</a>
+      </div>
+    </div>
+  </div>
+
 </div>
 
 <script>
 /* ============================================================
    GANTI URL INI dengan Web App URL Apps Script kamu
-   (lihat Tutorial Langkah 5)
 ============================================================ */
 const API_URL = 'https://script.google.com/macros/s/AKfycbyjJLTgnQ7IIh1BgKbj7p9e2Vv5P5zJzRJpuQdICw4tF8Igo4sXjYlut3fIi0kH7y2IBw/exec';
 
 let MASTER_DATA_CACHE = [];
+let DASHBOARD_CACHE = null;
 
 // ---------- NAVIGASI ----------
 document.querySelectorAll('[data-page]').forEach(el => {
@@ -330,19 +361,49 @@ async function apiPost(body) {
 async function loadDashboard() {
   const data = await apiGet('dashboard');
   if (data.error) return console.error(data.error);
+  DASHBOARD_CACHE = data;
 
   document.getElementById('stat-total').textContent = data.total;
   document.getElementById('stat-selesai').textContent = data.selesai;
   document.getElementById('stat-berjalan').textContent = data.berjalan;
   document.getElementById('stat-tertunda').textContent = data.tertunda;
 
-  renderMiniList('list-pencapaian', data.pencapaian, 'good');
-  renderMiniList('list-masalah', data.masalahBaru, 'danger');
+  renderMiniList('list-pencapaian', data.pencapaian);
+  renderMiniList('list-masalah', data.masalahBaru);
   renderUpdateList(data.updateTerbaru);
-  renderRadarTable(data.radar);
+  renderRadarList(data.radar);
 }
 
-function renderMiniList(elId, items, type) {
+document.querySelectorAll('.stat-row').forEach(row => {
+  row.addEventListener('click', () => {
+    if (!DASHBOARD_CACHE) return;
+    const cat = row.dataset.cat;
+    openModal(row.dataset.title, DASHBOARD_CACHE[cat + 'List'] || []);
+  });
+});
+
+function openModal(title, items) {
+  document.getElementById('modal-title').textContent = title + ` (${items.length})`;
+  const body = document.getElementById('modal-body');
+  body.innerHTML = items.length === 0
+    ? '<div class="empty-note">Tidak ada data.</div>'
+    : items.map(it => `
+        <div class="modal-row">
+          <span class="kode-tag">${it.kode || '-'}</span>
+          <span style="flex:1">${it.item}</span>
+          <span class="status-pill ${pillClass(it.status)}">${it.status}</span>
+        </div>
+      `).join('');
+  document.getElementById('modal-overlay').classList.add('open');
+}
+document.getElementById('modal-close').addEventListener('click', () => {
+  document.getElementById('modal-overlay').classList.remove('open');
+});
+document.getElementById('modal-overlay').addEventListener('click', (e) => {
+  if (e.target.id === 'modal-overlay') e.currentTarget.classList.remove('open');
+});
+
+function renderMiniList(elId, items) {
   const el = document.getElementById(elId);
   if (!items || items.length === 0) {
     el.innerHTML = '<div class="empty-note">Belum ada dalam 7 hari terakhir.</div>';
@@ -350,7 +411,7 @@ function renderMiniList(elId, items, type) {
   }
   el.innerHTML = items.map(it => `
     <div class="mini-row">
-      <div class="top"><span>${it.cabang}</span></div>
+      <div class="top"><span class="kode-tag">${it.kode}</span></div>
       <div class="sub">${it.item} — ${it.status}</div>
     </div>
   `).join('');
@@ -364,27 +425,34 @@ function renderUpdateList(items) {
   }
   el.innerHTML = items.map(it => `
     <div class="update-item">
-      <span class="status-pill ${pillClass(it.status)}">${it.status}</span>
-      <div class="update-body">
-        <div class="title">${it.cabang} — ${it.item}</div>
-        <div class="meta">${formatDate(it.tanggal)}</div>
-        ${it.keterangan ? `<div class="ket">"${it.keterangan}"</div>` : ''}
+      <div class="update-top">
+        <span class="status-pill ${pillClass(it.status)}">${it.status}</span>
+        <span class="update-date">${formatDate(it.tanggal)}</span>
       </div>
+      <div class="update-kode">${it.kode}</div>
+      <div class="update-item-name">${it.item}</div>
+      ${it.keterangan ? `<div class="update-ket">"${it.keterangan}"</div>` : ''}
     </div>
   `).join('');
 }
 
-function renderRadarTable(items) {
-  const el = document.getElementById('table-radar');
+function renderRadarList(items) {
+  const el = document.getElementById('list-radar');
   if (!items || items.length === 0) {
-    el.innerHTML = '<tr><td colspan="4" class="empty-note">Tidak ada proyek mendekati target.</td></tr>';
+    el.innerHTML = '<div class="empty-note">Tidak ada proyek mendekati target.</div>';
     return;
   }
   el.innerHTML = items.map(it => {
     const badge = it.terlambat
-      ? `<span class="days-badge late">Terlambat ${Math.abs(it.sisaHari)} hari</span>`
-      : `<span class="days-badge ${it.sisaHari <= 7 ? 'soon' : ''}">${it.sisaHari} hari lagi</span>`;
-    return `<tr><td>${it.cabang}</td><td>${it.item}</td><td><span class="status-pill ${pillClass(it.status)}">${it.status}</span></td><td>${badge}</td></tr>`;
+      ? `<span class="radar-badge late">❗ Out Of Time ${Math.abs(it.sisaHari)} hari</span>`
+      : `<span class="radar-badge soon">⚠️ Due Date ${it.sisaHari} hari</span>`;
+    return `
+      <div class="mini-row">
+        <div class="top"><span class="kode-tag">${it.kode}</span><span class="status-pill ${pillClass(it.status)}">${it.status}</span></div>
+        <div class="sub">${it.item}</div>
+        <div style="margin-top:4px;">${badge}</div>
+      </div>
+    `;
   }).join('');
 }
 
@@ -404,8 +472,8 @@ async function loadInputForm() {
 
   const cabangList = await apiGet('cabanglist');
   const cabangSelect = document.getElementById('inp-cabang');
-  cabangSelect.innerHTML = '<option value="">Pilih cabang...</option>' +
-    cabangList.map(c => `<option value="${c.cabang}">${c.cabang} (${c.regional})</option>`).join('');
+  cabangSelect.innerHTML = '<option value="">Pilih kode cabang...</option>' +
+    cabangList.map(c => `<option value="${c.kode}">${c.kode}</option>`).join('');
 
   const statusList = await apiGet('statuslist');
   const statusSelect = document.getElementById('inp-status');
@@ -415,14 +483,14 @@ async function loadInputForm() {
 
 document.getElementById('inp-cabang').addEventListener('change', async (e) => {
   const itemSelect = document.getElementById('inp-item');
-  const cabang = e.target.value;
-  if (!cabang) {
+  const kode = e.target.value;
+  if (!kode) {
     itemSelect.innerHTML = '<option value="">Pilih cabang dulu...</option>';
     itemSelect.disabled = true;
     return;
   }
   itemSelect.innerHTML = '<option value="">Memuat...</option>';
-  const items = await apiGet('itemlist', '&cabang=' + encodeURIComponent(cabang));
+  const items = await apiGet('itemlist', '&cabang=' + encodeURIComponent(kode));
   itemSelect.disabled = false;
   itemSelect.innerHTML = '<option value="">Pilih jenis pekerjaan...</option>' +
     items.map(it => `<option value="${it.id}">${it.item} (${it.lingkup}) — saat ini: ${it.statusSekarang || 'belum ada status'}</option>`).join('');
@@ -467,7 +535,10 @@ function renderDetailTable() {
   const sortBy = document.getElementById('filter-sort').value;
 
   let rows = MASTER_DATA_CACHE.filter(r => r['Item Pekerjaan']);
-  if (search) rows = rows.filter(r => (r['Cabang'] || '').toLowerCase().includes(search));
+  if (search) rows = rows.filter(r =>
+    (r['Kode'] || '').toLowerCase().includes(search) ||
+    (r['Cabang'] || '').toLowerCase().includes(search)
+  );
 
   if (sortBy === 'status') {
     rows = rows.slice().sort((a, b) => (a['Status Terkini'] || '').localeCompare(b['Status Terkini'] || ''));
@@ -483,7 +554,7 @@ function renderDetailTable() {
   el.innerHTML = rows.map(r => `
     <tr>
       <td>${formatDate(r['Tanggal Update Terakhir'])}</td>
-      <td>${r['Cabang']}</td>
+      <td class="kode-tag">${r['Kode']}</td>
       <td>${r['Item Pekerjaan']}</td>
       <td><span class="status-pill ${pillClass(r['Status Terkini'])}">${r['Status Terkini'] || '-'}</span></td>
       <td>${r['Keterangan Terakhir'] || '-'}</td>
