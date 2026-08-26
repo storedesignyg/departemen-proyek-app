@@ -93,6 +93,10 @@
   .stat-value { font-size: 21px; font-weight: 700; }
   .stat-row.danger { border-left-color: var(--danger); background: var(--danger-soft); }
   .stat-row.danger .stat-value { color: var(--danger); }
+  .stat-row.good { border-left-color: var(--good); }
+  .stat-row.good .stat-value { color: var(--good); }
+  .stat-row.warn { border-left-color: var(--warn); }
+  .stat-row.warn .stat-value { color: var(--warn); }
 
   .update-item { padding: 10px 12px; border-bottom: 1px solid var(--line); border-left: 3px solid var(--accent-soft); border-radius: 0 8px 8px 0; margin-bottom: 2px; }
   .update-item.finish-accent { border-left-color: var(--good); }
@@ -106,12 +110,13 @@
   .status-pill.finish { background: var(--good-soft); color: var(--good); }
   .status-pill.hold { background: var(--danger-soft); color: var(--danger); }
   .update-date { font-size: 11px; color: var(--muted); white-space: nowrap; }
-  .update-kode { font-weight: 700; font-size: 12.5px; margin-top: 5px; }
+  .update-kode { font-weight: 700; font-size: 12.5px; margin-top: 6px; }
   .update-item-name { font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .update-date { font-size: 11px; color: var(--muted); margin-top: 4px; }
   .update-ket { font-size: 11.5px; color: var(--muted); margin-top: 3px; font-style: italic; }
 
   /* RADAR + SOROTAN BOTTOM ROW */
-  .bottom-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; align-items: start; }
+  .bottom-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; align-items: start; }
   .kode-tag { font-weight: 700; background: var(--card-alt); padding: 2px 8px; border-radius: 6px; font-size: 11px; }
 
   .radar-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
@@ -136,6 +141,7 @@
   }
   .modal-overlay.open { display: flex; }
   .modal-box { background: #fff; border-radius: 16px; max-width: 560px; width: 100%; max-height: 80vh; display: flex; flex-direction: column; overflow: hidden; }
+  .modal-box.wide { max-width: 760px; }
   .modal-head { display: flex; justify-content: space-between; align-items: center; padding: 18px 22px; border-bottom: 1px solid var(--line); }
   .modal-head h3 { font-size: 16px; }
   .modal-close { cursor: pointer; border: none; background: var(--card-alt); width: 28px; height: 28px; border-radius: 50%; font-size: 15px; color: var(--muted); }
@@ -219,12 +225,12 @@
               <span class="label"><span class="badge-dot accent"></span> Total Proyek</span>
               <span class="stat-value" id="stat-total">-</span>
             </div>
-            <div class="stat-row" data-cat="selesai" data-title="Proyek Selesai">
+            <div class="stat-row good" data-cat="selesai" data-title="Proyek Selesai">
               <span class="label"><span class="badge-dot good"></span> Selesai</span>
               <span class="stat-value" id="stat-selesai">-</span>
             </div>
-            <div class="stat-row" data-cat="berjalan" data-title="Proyek Sedang Berjalan">
-              <span class="label"><span class="badge-dot accent"></span> Sedang Berjalan</span>
+            <div class="stat-row warn" data-cat="berjalan" data-title="Proyek Sedang Berjalan">
+              <span class="label"><span class="badge-dot" style="background:var(--warn)"></span> Sedang Berjalan</span>
               <span class="stat-value" id="stat-berjalan">-</span>
             </div>
             <div class="stat-row danger" data-cat="tertunda" data-title="Proyek Tertunda">
@@ -236,25 +242,25 @@
       </div>
 
       <div class="section">
-        <div class="section-head"><h2>Radar Deadline & Sorotan Status</h2></div>
+        <div class="section-head">
+          <h2>Radar Deadline & Sorotan Status</h2>
+        </div>
         <div class="bottom-grid">
-          <div class="panel">
-            <h3><span class="badge-dot accent"></span> Radar Deadline</h3>
-            <table class="radar-table">
-              <thead><tr><th>Cabang</th><th>Pekerjaan</th><th>Status</th><th>Keterangan</th></tr></thead>
-              <tbody id="table-radar"></tbody>
-            </table>
+          <div>
+            <div class="section-head" style="margin-bottom:8px;">
+              <h3 style="font-size:13.5px;display:flex;align-items:center;gap:8px;"><span class="badge-dot accent"></span> Radar Deadline</h3>
+              <a id="btn-radar-all">Lihat semua →</a>
+            </div>
+            <div class="panel">
+              <table class="radar-table">
+                <thead><tr><th>Cabang</th><th>Pekerjaan</th><th>Status</th><th>Keterangan</th></tr></thead>
+                <tbody id="table-radar"></tbody>
+              </table>
+            </div>
           </div>
           <div class="panel">
-            <div class="sorotan-block">
-              <h3><span class="badge-dot danger"></span> Perlu Tindak Lanjut</h3>
-              <div id="list-masalah"></div>
-            </div>
-            <div class="sorotan-divider"></div>
-            <div class="sorotan-block">
-              <h3><span class="badge-dot good"></span> Baru Selesai</h3>
-              <div id="list-pencapaian"></div>
-            </div>
+            <h3><span class="badge-dot good"></span> Baru Selesai</h3>
+            <div id="list-pencapaian"></div>
           </div>
         </div>
       </div>
@@ -386,9 +392,30 @@ async function loadDashboard() {
   document.getElementById('stat-tertunda').textContent = data.tertunda;
 
   renderMiniList('list-pencapaian', data.pencapaian);
-  renderMiniList('list-masalah', data.masalahBaru);
   renderUpdateList(data.updateTerbaru);
-  renderRadarTable(data.radar);
+  renderRadarTable(data.radarPreview);
+}
+
+document.getElementById('btn-radar-all').addEventListener('click', () => {
+  if (!DASHBOARD_CACHE) return;
+  openRadarModal(DASHBOARD_CACHE.radarFull || []);
+});
+
+function openRadarModal(items) {
+  document.getElementById('modal-title').textContent = `Radar Deadline — Semua (${items.length})`;
+  document.querySelector('.modal-box').classList.add('wide');
+  const body = document.getElementById('modal-body');
+  if (items.length === 0) {
+    body.innerHTML = '<div class="empty-note">Tidak ada data.</div>';
+  } else {
+    body.innerHTML = `
+      <table class="radar-table">
+        <thead><tr><th>Cabang</th><th>Pekerjaan</th><th>Status</th><th>Keterangan</th></tr></thead>
+        <tbody>${items.map(radarRowHtml).join('')}</tbody>
+      </table>
+    `;
+  }
+  document.getElementById('modal-overlay').classList.add('open');
 }
 
 document.querySelectorAll('.stat-row').forEach(row => {
@@ -401,6 +428,7 @@ document.querySelectorAll('.stat-row').forEach(row => {
 
 function openModal(title, items) {
   document.getElementById('modal-title').textContent = title + ` (${items.length})`;
+  document.querySelector('.modal-box').classList.remove('wide');
   const body = document.getElementById('modal-body');
   body.innerHTML = items.length === 0
     ? '<div class="empty-note">Tidak ada data.</div>'
@@ -444,16 +472,21 @@ function renderUpdateList(items) {
     const accentClass = it.status === 'Finish' ? 'finish-accent' : (it.status === 'On Hold' ? 'hold-accent' : '');
     return `
     <div class="update-item ${accentClass}">
-      <div class="update-top">
-        <span class="status-pill ${pillClass(it.status)}">${it.status}</span>
-        <span class="update-date">${formatDate(it.tanggal)}</span>
-      </div>
+      <span class="status-pill ${pillClass(it.status)}">${it.status}</span>
       <div class="update-kode">${it.kode}</div>
       <div class="update-item-name">${it.item}</div>
+      <div class="update-date">${formatDate(it.tanggal)}</div>
       ${it.keterangan ? `<div class="update-ket">"${it.keterangan}"</div>` : ''}
     </div>
   `;
   }).join('');
+}
+
+function radarRowHtml(it) {
+  const badge = it.terlambat
+    ? `<span class="chip late">❗ Out Of Time ${Math.abs(it.sisaHari)} hari</span>`
+    : `<span class="chip soon">⚠️ Due Date ${it.sisaHari} hari</span>`;
+  return `<tr><td class="kode-tag">${it.kode}</td><td>${it.item}</td><td><span class="status-pill ${pillClass(it.status)}">${it.status}</span></td><td>${badge}</td></tr>`;
 }
 
 function renderRadarTable(items) {
@@ -462,12 +495,7 @@ function renderRadarTable(items) {
     el.innerHTML = '<tr><td colspan="4" class="empty-note">Tidak ada proyek mendekati target.</td></tr>';
     return;
   }
-  el.innerHTML = items.map(it => {
-    const badge = it.terlambat
-      ? `<span class="chip late">❗ Out Of Time ${Math.abs(it.sisaHari)} hari</span>`
-      : `<span class="chip soon">⚠️ Due Date ${it.sisaHari} hari</span>`;
-    return `<tr><td class="kode-tag">${it.kode}</td><td>${it.item}</td><td><span class="status-pill ${pillClass(it.status)}">${it.status}</span></td><td>${badge}</td></tr>`;
-  }).join('');
+  el.innerHTML = items.map(radarRowHtml).join('');
 }
 
 function pillClass(status) {
