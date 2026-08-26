@@ -8,7 +8,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #FFFFFF;
     --card: #FFFFFF;
     --card-alt: #F7F8FA;
     --ink: #24262B;
@@ -27,17 +26,23 @@
   body {
     margin: 0;
     font-family: 'Inter', sans-serif;
-    background: var(--bg);
     color: var(--ink);
+    background: linear-gradient(135deg, #EAF3EF 0%, #F1EEF9 45%, #EAF3EF 100%);
+    min-height: 100vh;
+    padding: 18px;
   }
   h1, h2, h3 { font-family: 'Inter', sans-serif; margin: 0; }
   .brand, .stat-value { font-family: 'Space Grotesk', sans-serif; }
 
+  .app-frame {
+    max-width: 1280px; margin: 0 auto; background: #fff; border-radius: 26px;
+    overflow: hidden; box-shadow: 0 10px 40px rgba(30,60,50,.08);
+  }
+
   /* TOPBAR */
   .topbar {
     display: flex; align-items: center; justify-content: space-between;
-    padding: 14px 40px; border-bottom: 1px solid var(--line);
-    position: sticky; top: 0; background: #fff; z-index: 30;
+    padding: 16px 36px; border-bottom: 1px solid var(--line);
   }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14.5px; line-height: 1.2; }
   .brand span { color: var(--ink); }
@@ -50,69 +55,79 @@
   .nav-item.active { background: var(--accent); color: #fff; }
 
   /* MAIN */
-  .main { max-width: 1180px; margin: 0 auto; padding: 32px 40px 60px; }
+  .main { padding: 30px 36px 50px; }
   .page { display: none; }
   .page.active { display: block; }
 
   .greeting-date { color: var(--muted); font-size: 14px; margin-bottom: 2px; }
-  .greeting-title { font-size: 25px; font-weight: 700; margin: 0 0 26px; }
+  .greeting-title { font-size: 24px; font-weight: 700; margin: 0 0 24px; }
 
-  .section { margin-bottom: 32px; }
-  .section-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 14px; }
-  .section-head h2 { font-size: 16.5px; }
-  .section-head a { color: var(--accent); font-size: 13.5px; font-weight: 600; text-decoration: none; cursor: pointer; }
+  .section { margin-bottom: 28px; }
+  .section-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+  .section-head h2 { font-size: 16px; }
+  .section-head a { color: var(--accent); font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; }
 
   .panel {
     background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-    padding: 18px 20px; box-shadow: 0 1px 3px rgba(20,20,20,.04);
+    padding: 16px 18px; box-shadow: 0 1px 3px rgba(20,20,20,.04);
   }
-  .panel h3 { font-size: 14px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+  .panel h3 { font-size: 13.5px; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
   .badge-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
   .badge-dot.good { background: var(--good); }
   .badge-dot.danger { background: var(--danger); }
   .badge-dot.accent { background: var(--accent); }
-  .empty-note { color: var(--muted); font-size: 13px; padding: 8px 0; }
+  .empty-note { color: var(--muted); font-size: 12.5px; padding: 6px 0; }
 
   /* DASHBOARD TOP: update terbaru + ringkasan */
-  .dash-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; margin-bottom: 32px; align-items: start; }
-  .summary-stack { display: flex; flex-direction: column; gap: 12px; }
+  .dash-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 18px; margin-bottom: 28px; align-items: start; }
+  .dash-grid > div { align-self: start; }
+  .summary-stack { display: flex; flex-direction: column; gap: 10px; }
   .stat-row {
-    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
-    padding: 16px 18px; display: flex; justify-content: space-between; align-items: center;
+    background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--accent);
+    border-radius: 12px; padding: 13px 16px;
+    display: flex; justify-content: space-between; align-items: center;
     cursor: pointer; box-shadow: 0 1px 3px rgba(20,20,20,.04); transition: box-shadow .15s, transform .15s;
   }
   .stat-row:hover { box-shadow: 0 4px 16px rgba(20,20,20,.08); transform: translateY(-1px); }
-  .stat-row .label { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; color: var(--ink); }
-  .stat-value { font-size: 24px; font-weight: 700; }
-  .stat-row.danger { background: var(--danger-soft); border-color: #F3D3CF; }
+  .stat-row .label { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--ink); }
+  .stat-value { font-size: 21px; font-weight: 700; }
+  .stat-row.danger { border-left-color: var(--danger); background: var(--danger-soft); }
   .stat-row.danger .stat-value { color: var(--danger); }
 
-  /* THREE COLUMN BOTTOM ROW */
-  .three-col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-
-  .mini-row { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
-  .mini-row:last-child { border-bottom: none; }
-  .mini-row .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 3px; }
-  .mini-row .sub { color: var(--muted); font-size: 12.5px; }
-  .kode-tag { font-weight: 700; background: var(--card-alt); padding: 2px 8px; border-radius: 6px; font-size: 11.5px; }
-
-  .update-item { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .update-item { padding: 10px 12px; border-bottom: 1px solid var(--line); border-left: 3px solid var(--accent-soft); border-radius: 0 8px 8px 0; margin-bottom: 2px; }
+  .update-item.finish-accent { border-left-color: var(--good); }
+  .update-item.hold-accent { border-left-color: var(--danger); }
   .update-item:last-child { border-bottom: none; }
   .update-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
   .status-pill {
-    font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+    font-size: 10.5px; font-weight: 600; padding: 3px 8px; border-radius: 999px;
     background: var(--accent-soft); color: var(--accent); white-space: nowrap;
   }
   .status-pill.finish { background: var(--good-soft); color: var(--good); }
   .status-pill.hold { background: var(--danger-soft); color: var(--danger); }
-  .update-date { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
-  .update-kode { font-weight: 700; font-size: 13px; margin-top: 7px; }
-  .update-item-name { font-size: 12.5px; color: var(--muted); margin-top: 1px; }
-  .update-ket { font-size: 12px; color: var(--muted); margin-top: 4px; font-style: italic; }
+  .update-date { font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .update-kode { font-weight: 700; font-size: 12.5px; margin-top: 5px; }
+  .update-item-name { font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .update-ket { font-size: 11.5px; color: var(--muted); margin-top: 3px; font-style: italic; }
 
-  .radar-badge { font-size: 12px; font-weight: 700; }
-  .radar-badge.late { color: var(--danger); }
-  .radar-badge.soon { color: var(--warn); }
+  /* RADAR + SOROTAN BOTTOM ROW */
+  .bottom-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 16px; align-items: start; }
+  .kode-tag { font-weight: 700; background: var(--card-alt); padding: 2px 8px; border-radius: 6px; font-size: 11px; }
+
+  .radar-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  .radar-table th { text-align: left; color: var(--muted); font-weight: 600; font-size: 10.5px; text-transform: uppercase; letter-spacing: .03em; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  .radar-table td { padding: 8px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  .radar-table tr:last-child td { border-bottom: none; }
+  .chip { font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; display: inline-block; }
+  .chip.late { background: var(--danger-soft); color: var(--danger); }
+  .chip.soon { background: var(--warn-soft); color: var(--warn); }
+
+  .sorotan-block h3 { font-size: 13px; }
+  .sorotan-divider { height: 1px; background: var(--line); margin: 14px 0; }
+  .mini-row { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 12.5px; }
+  .mini-row:last-child { border-bottom: none; }
+  .mini-row .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 2px; }
+  .mini-row .sub { color: var(--muted); font-size: 11.5px; }
 
   /* MODAL */
   .modal-overlay {
@@ -127,11 +142,6 @@
   .modal-body { padding: 8px 22px; overflow-y: auto; }
   .modal-row { display: flex; justify-content: space-between; align-items: center; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; gap: 12px; }
   .modal-row:last-child { border-bottom: none; }
-
-  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-  th { text-align: left; color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; padding: 8px 10px; border-bottom: 1px solid var(--line); }
-  td { padding: 10px 10px; border-bottom: 1px solid var(--line); }
-  tr:last-child td { border-bottom: none; }
 
   /* FORMS */
   .form-card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 26px; max-width: 560px; box-shadow: 0 1px 3px rgba(20,20,20,.04); }
@@ -154,6 +164,10 @@
   .toolbar { display: flex; gap: 10px; margin-bottom: 18px; }
   .toolbar input, .toolbar select { max-width: 240px; }
   .table-wrap { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 8px 18px; box-shadow: 0 1px 3px rgba(20,20,20,.04); }
+  table.plain { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  table.plain th { text-align: left; color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  table.plain td { padding: 10px 10px; border-bottom: 1px solid var(--line); }
+  table.plain tr:last-child td { border-bottom: none; }
 
   .settings-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
   .settings-row:last-child { border-bottom: none; }
@@ -162,154 +176,157 @@
   a.btn-link { background: var(--accent); color: #fff; padding: 9px 16px; border-radius: 8px; text-decoration: none; font-size: 13.5px; font-weight: 600; }
 
   @media (max-width: 900px) {
-    .dash-grid, .three-col { grid-template-columns: 1fr; }
+    .dash-grid, .bottom-grid { grid-template-columns: 1fr; }
     .topbar { flex-direction: column; gap: 12px; padding: 16px 20px; }
   }
 </style>
 </head>
 <body>
 
-<div class="topbar">
-  <div class="brand">
-    <svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="3" y="3" width="26" height="26" rx="6" fill="#1E6F5C"/>
-      <path d="M9 21L14 11L18 18L21 13L23 21" stroke="#F5F5F4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="14" cy="11" r="1.4" fill="#F5F5F4"/>
-      <circle cx="23" cy="13" r="1.4" fill="#F5F5F4"/>
-    </svg>
-    <span>Store Design<br>Hub</span>
+<div class="app-frame">
+  <div class="topbar">
+    <div class="brand">
+      <img src="data:image/png;base64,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" width="32" height="32" style="border-radius:7px" alt="logo">
+      <span>Store Design<br>Hub</span>
+    </div>
+    <nav class="topnav">
+      <div class="nav-item active" data-page="dashboard">Dashboard</div>
+      <div class="nav-item" data-page="input">Input Progress</div>
+      <div class="nav-item" data-page="detail">Detail Project</div>
+      <div class="nav-item" data-page="settings">Pengaturan</div>
+    </nav>
   </div>
-  <nav class="topnav">
-    <div class="nav-item active" data-page="dashboard">Dashboard</div>
-    <div class="nav-item" data-page="input">Input Progress</div>
-    <div class="nav-item" data-page="detail">Detail Project</div>
-    <div class="nav-item" data-page="settings">Pengaturan</div>
-  </nav>
-</div>
 
-<div class="main">
+  <div class="main">
 
-  <!-- ================= DASHBOARD ================= -->
-  <div class="page active" id="page-dashboard">
-    <div class="greeting-date" id="greet-date">Memuat tanggal...</div>
-    <div class="greeting-title" id="greet-title">Memuat sapaan...</div>
+    <!-- ================= DASHBOARD ================= -->
+    <div class="page active" id="page-dashboard">
+      <div class="greeting-date" id="greet-date">Memuat tanggal...</div>
+      <div class="greeting-title" id="greet-title">Memuat sapaan...</div>
 
-    <div class="dash-grid">
-      <div>
-        <div class="section-head">
-          <h2>Update Progress Terbaru</h2>
-          <a data-page="detail">Lihat semua →</a>
+      <div class="dash-grid">
+        <div>
+          <div class="section-head">
+            <h2>Update Progress Terbaru</h2>
+            <a data-page="detail">Lihat semua →</a>
+          </div>
+          <div class="panel" id="list-update"></div>
         </div>
-        <div class="panel" id="list-update"></div>
-      </div>
-      <div>
-        <div class="section-head"><h2>Ringkasan Proyek</h2></div>
-        <div class="summary-stack">
-          <div class="stat-row" data-cat="total" data-title="Total Proyek">
-            <span class="label"><span class="badge-dot accent"></span> Total Proyek</span>
-            <span class="stat-value" id="stat-total">-</span>
-          </div>
-          <div class="stat-row" data-cat="selesai" data-title="Proyek Selesai">
-            <span class="label"><span class="badge-dot good"></span> Selesai</span>
-            <span class="stat-value" id="stat-selesai">-</span>
-          </div>
-          <div class="stat-row" data-cat="berjalan" data-title="Proyek Sedang Berjalan">
-            <span class="label"><span class="badge-dot accent"></span> Sedang Berjalan</span>
-            <span class="stat-value" id="stat-berjalan">-</span>
-          </div>
-          <div class="stat-row danger" data-cat="tertunda" data-title="Proyek Tertunda">
-            <span class="label"><span class="badge-dot danger"></span> Tertunda</span>
-            <span class="stat-value" id="stat-tertunda">-</span>
+        <div>
+          <div class="section-head"><h2>Ringkasan Proyek</h2></div>
+          <div class="summary-stack">
+            <div class="stat-row" data-cat="total" data-title="Total Proyek">
+              <span class="label"><span class="badge-dot accent"></span> Total Proyek</span>
+              <span class="stat-value" id="stat-total">-</span>
+            </div>
+            <div class="stat-row" data-cat="selesai" data-title="Proyek Selesai">
+              <span class="label"><span class="badge-dot good"></span> Selesai</span>
+              <span class="stat-value" id="stat-selesai">-</span>
+            </div>
+            <div class="stat-row" data-cat="berjalan" data-title="Proyek Sedang Berjalan">
+              <span class="label"><span class="badge-dot accent"></span> Sedang Berjalan</span>
+              <span class="stat-value" id="stat-berjalan">-</span>
+            </div>
+            <div class="stat-row danger" data-cat="tertunda" data-title="Proyek Tertunda">
+              <span class="label"><span class="badge-dot danger"></span> Tertunda</span>
+              <span class="stat-value" id="stat-tertunda">-</span>
+            </div>
           </div>
         </div>
       </div>
-    </div>
 
-    <div class="section">
-      <div class="section-head"><h2>Radar Deadline & Sorotan Status</h2></div>
-      <div class="three-col">
-        <div class="panel">
-          <h3><span class="badge-dot accent"></span> Radar Deadline — Top 10</h3>
-          <div id="list-radar"></div>
-        </div>
-        <div class="panel">
-          <h3><span class="badge-dot danger"></span> Perlu Tindak Lanjut</h3>
-          <div id="list-masalah"></div>
-        </div>
-        <div class="panel">
-          <h3><span class="badge-dot good"></span> Baru Selesai</h3>
-          <div id="list-pencapaian"></div>
+      <div class="section">
+        <div class="section-head"><h2>Radar Deadline & Sorotan Status</h2></div>
+        <div class="bottom-grid">
+          <div class="panel">
+            <h3><span class="badge-dot accent"></span> Radar Deadline</h3>
+            <table class="radar-table">
+              <thead><tr><th>Cabang</th><th>Pekerjaan</th><th>Status</th><th>Keterangan</th></tr></thead>
+              <tbody id="table-radar"></tbody>
+            </table>
+          </div>
+          <div class="panel">
+            <div class="sorotan-block">
+              <h3><span class="badge-dot danger"></span> Perlu Tindak Lanjut</h3>
+              <div id="list-masalah"></div>
+            </div>
+            <div class="sorotan-divider"></div>
+            <div class="sorotan-block">
+              <h3><span class="badge-dot good"></span> Baru Selesai</h3>
+              <div id="list-pencapaian"></div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- ================= MODAL LIST ================= -->
-  <div class="modal-overlay" id="modal-overlay">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3 id="modal-title">Detail</h3>
-        <button class="modal-close" id="modal-close">✕</button>
-      </div>
-      <div class="modal-body" id="modal-body"></div>
-    </div>
-  </div>
-
-  <!-- ================= INPUT PROGRESS ================= -->
-  <div class="page" id="page-input">
-    <h1 style="font-size:22px;font-weight:700;margin-bottom:20px;">Input Progress</h1>
-    <div class="form-card">
-      <label>Tanggal Input Progress</label>
-      <input type="date" id="inp-tanggal">
-
-      <label>Kode Cabang</label>
-      <select id="inp-cabang"><option value="">Pilih kode cabang...</option></select>
-
-      <label>Jenis Pekerjaan / Proyek</label>
-      <select id="inp-item" disabled><option value="">Pilih cabang dulu...</option></select>
-
-      <label>Update Kategori / Tahapan</label>
-      <select id="inp-status"><option value="">Pilih tahapan...</option></select>
-
-      <label>Keterangan</label>
-      <textarea id="inp-keterangan" placeholder="Info tambahan (opsional)"></textarea>
-
-      <button class="primary" id="btn-submit">Simpan Progress</button>
-      <div class="form-msg" id="form-msg"></div>
-    </div>
-  </div>
-
-  <!-- ================= DETAIL PROJECT ================= -->
-  <div class="page" id="page-detail">
-    <h1 style="font-size:22px;font-weight:700;margin-bottom:20px;">Detail Project</h1>
-    <div class="toolbar">
-      <input type="text" id="filter-search" placeholder="Cari kode cabang...">
-      <select id="filter-sort">
-        <option value="terbaru">Urutkan: Terbaru</option>
-        <option value="status">Urutkan: Status</option>
-      </select>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Tanggal</th><th>Cabang</th><th>Pekerjaan</th><th>Status Progress</th><th>Keterangan</th></tr></thead>
-        <tbody id="table-detail"></tbody>
-      </table>
-    </div>
-  </div>
-
-  <!-- ================= PENGATURAN ================= -->
-  <div class="page" id="page-settings">
-    <h1 style="font-size:22px;font-weight:700;margin-bottom:20px;">Pengaturan</h1>
-    <div class="form-card">
-      <div class="settings-row"><div class="k">Judul Aplikasi</div><div class="v" id="set-title">-</div></div>
-      <div class="settings-row"><div class="k">Zona Waktu</div><div class="v" id="set-tz">-</div></div>
-      <div class="settings-row">
-        <div class="k">Database Spreadsheet</div>
-        <a class="btn-link" id="set-link" href="#" target="_blank">Buka Spreadsheet →</a>
+    <!-- ================= MODAL LIST ================= -->
+    <div class="modal-overlay" id="modal-overlay">
+      <div class="modal-box">
+        <div class="modal-head">
+          <h3 id="modal-title">Detail</h3>
+          <button class="modal-close" id="modal-close">✕</button>
+        </div>
+        <div class="modal-body" id="modal-body"></div>
       </div>
     </div>
-  </div>
 
+    <!-- ================= INPUT PROGRESS ================= -->
+    <div class="page" id="page-input">
+      <h1 style="font-size:22px;font-weight:700;margin-bottom:20px;">Input Progress</h1>
+      <div class="form-card">
+        <label>Tanggal Input Progress</label>
+        <input type="date" id="inp-tanggal">
+
+        <label>Kode Cabang</label>
+        <select id="inp-cabang"><option value="">Pilih kode cabang...</option></select>
+
+        <label>Jenis Pekerjaan / Proyek</label>
+        <select id="inp-item" disabled><option value="">Pilih cabang dulu...</option></select>
+
+        <label>Update Kategori / Tahapan</label>
+        <select id="inp-status"><option value="">Pilih tahapan...</option></select>
+
+        <label>Keterangan</label>
+        <textarea id="inp-keterangan" placeholder="Info tambahan (opsional)"></textarea>
+
+        <button class="primary" id="btn-submit">Simpan Progress</button>
+        <div class="form-msg" id="form-msg"></div>
+      </div>
+    </div>
+
+    <!-- ================= DETAIL PROJECT ================= -->
+    <div class="page" id="page-detail">
+      <h1 style="font-size:22px;font-weight:700;margin-bottom:20px;">Detail Project</h1>
+      <div class="toolbar">
+        <input type="text" id="filter-search" placeholder="Cari kode cabang...">
+        <select id="filter-sort">
+          <option value="terbaru">Urutkan: Terbaru</option>
+          <option value="status">Urutkan: Status</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table class="plain">
+          <thead><tr><th>Tanggal</th><th>Cabang</th><th>Pekerjaan</th><th>Status Progress</th><th>Keterangan</th></tr></thead>
+          <tbody id="table-detail"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ================= PENGATURAN ================= -->
+    <div class="page" id="page-settings">
+      <h1 style="font-size:22px;font-weight:700;margin-bottom:20px;">Pengaturan</h1>
+      <div class="form-card">
+        <div class="settings-row"><div class="k">Judul Aplikasi</div><div class="v" id="set-title">-</div></div>
+        <div class="settings-row"><div class="k">Zona Waktu</div><div class="v" id="set-tz">-</div></div>
+        <div class="settings-row">
+          <div class="k">Database Spreadsheet</div>
+          <a class="btn-link" id="set-link" href="#" target="_blank">Buka Spreadsheet →</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
 </div>
 
 <script>
@@ -344,7 +361,7 @@ function renderGreeting() {
   else if (hour >= 15 && hour < 18) sapa = 'Selamat sore';
   const tgl = now.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   document.getElementById('greet-date').textContent = tgl;
-  document.getElementById('greet-title').textContent = sapa + ', team 👋';
+  document.getElementById('greet-title').textContent = sapa + ' 👋';
 }
 
 // ---------- FETCH HELPER ----------
@@ -371,7 +388,7 @@ async function loadDashboard() {
   renderMiniList('list-pencapaian', data.pencapaian);
   renderMiniList('list-masalah', data.masalahBaru);
   renderUpdateList(data.updateTerbaru);
-  renderRadarList(data.radar);
+  renderRadarTable(data.radar);
 }
 
 document.querySelectorAll('.stat-row').forEach(row => {
@@ -423,8 +440,10 @@ function renderUpdateList(items) {
     el.innerHTML = '<div class="empty-note">Belum ada update progress.</div>';
     return;
   }
-  el.innerHTML = items.map(it => `
-    <div class="update-item">
+  el.innerHTML = items.map(it => {
+    const accentClass = it.status === 'Finish' ? 'finish-accent' : (it.status === 'On Hold' ? 'hold-accent' : '');
+    return `
+    <div class="update-item ${accentClass}">
       <div class="update-top">
         <span class="status-pill ${pillClass(it.status)}">${it.status}</span>
         <span class="update-date">${formatDate(it.tanggal)}</span>
@@ -433,26 +452,21 @@ function renderUpdateList(items) {
       <div class="update-item-name">${it.item}</div>
       ${it.keterangan ? `<div class="update-ket">"${it.keterangan}"</div>` : ''}
     </div>
-  `).join('');
+  `;
+  }).join('');
 }
 
-function renderRadarList(items) {
-  const el = document.getElementById('list-radar');
+function renderRadarTable(items) {
+  const el = document.getElementById('table-radar');
   if (!items || items.length === 0) {
-    el.innerHTML = '<div class="empty-note">Tidak ada proyek mendekati target.</div>';
+    el.innerHTML = '<tr><td colspan="4" class="empty-note">Tidak ada proyek mendekati target.</td></tr>';
     return;
   }
   el.innerHTML = items.map(it => {
     const badge = it.terlambat
-      ? `<span class="radar-badge late">❗ Out Of Time ${Math.abs(it.sisaHari)} hari</span>`
-      : `<span class="radar-badge soon">⚠️ Due Date ${it.sisaHari} hari</span>`;
-    return `
-      <div class="mini-row">
-        <div class="top"><span class="kode-tag">${it.kode}</span><span class="status-pill ${pillClass(it.status)}">${it.status}</span></div>
-        <div class="sub">${it.item}</div>
-        <div style="margin-top:4px;">${badge}</div>
-      </div>
-    `;
+      ? `<span class="chip late">❗ Out Of Time ${Math.abs(it.sisaHari)} hari</span>`
+      : `<span class="chip soon">⚠️ Due Date ${it.sisaHari} hari</span>`;
+    return `<tr><td class="kode-tag">${it.kode}</td><td>${it.item}</td><td><span class="status-pill ${pillClass(it.status)}">${it.status}</span></td><td>${badge}</td></tr>`;
   }).join('');
 }
 
