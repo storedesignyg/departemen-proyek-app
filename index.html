@@ -251,7 +251,7 @@
         </div>
         <div class="panel">
           <table class="radar-table">
-            <thead><tr><th>Cabang</th><th>Pekerjaan</th><th>Status</th><th>Keterangan</th></tr></thead>
+            <thead><tr><th>Cabang</th><th>Lingkup</th><th>Pekerjaan</th><th>Status</th><th>Keterangan</th></tr></thead>
             <tbody id="table-radar"></tbody>
           </table>
         </div>
@@ -305,7 +305,7 @@
       </div>
       <div class="table-wrap">
         <table class="plain">
-          <thead><tr><th>Tanggal</th><th>Cabang</th><th>Pekerjaan</th><th>Status Progress</th><th>Keterangan</th></tr></thead>
+          <thead><tr><th>Tanggal</th><th>Cabang</th><th>Lingkup</th><th>Pekerjaan</th><th>Status Progress</th><th>Keterangan</th></tr></thead>
           <tbody id="table-detail"></tbody>
         </table>
       </div>
@@ -401,7 +401,7 @@ function openRadarModal(items) {
   } else {
     body.innerHTML = `
       <table class="radar-table">
-        <thead><tr><th>Cabang</th><th>Pekerjaan</th><th>Status</th><th>Keterangan</th></tr></thead>
+        <thead><tr><th>Cabang</th><th>Lingkup</th><th>Pekerjaan</th><th>Status</th><th>Keterangan</th></tr></thead>
         <tbody>${items.map(radarRowHtml).join('')}</tbody>
       </table>
     `;
@@ -477,13 +477,13 @@ function radarRowHtml(it) {
   const badge = it.terlambat
     ? `<span class="chip late">❗ Out Of Time ${Math.abs(it.sisaHari)} hari</span>`
     : `<span class="chip soon">⚠️ Due Date ${it.sisaHari} hari</span>`;
-  return `<tr><td class="kode-tag">${it.kode}</td><td>${it.item}</td><td><span class="status-pill ${pillClass(it.status)}">${it.status}</span></td><td>${badge}</td></tr>`;
+  return `<tr><td class="kode-tag">${it.kode}</td><td>${it.lingkup || '-'}</td><td>${it.item}</td><td><span class="status-pill ${pillClass(it.status)}">${it.status}</span></td><td>${badge}</td></tr>`;
 }
 
 function renderRadarTable(items) {
   const el = document.getElementById('table-radar');
   if (!items || items.length === 0) {
-    el.innerHTML = '<tr><td colspan="4" class="empty-note">Tidak ada proyek mendekati target.</td></tr>';
+    el.innerHTML = '<tr><td colspan="5" class="empty-note">Tidak ada proyek mendekati target.</td></tr>';
     return;
   }
   el.innerHTML = items.map(radarRowHtml).join('');
@@ -581,13 +581,14 @@ function renderDetailTable() {
 
   const el = document.getElementById('table-detail');
   if (rows.length === 0) {
-    el.innerHTML = '<tr><td colspan="5" class="empty-note">Tidak ada data ditemukan.</td></tr>';
+    el.innerHTML = '<tr><td colspan="6" class="empty-note">Tidak ada data ditemukan.</td></tr>';
     return;
   }
   el.innerHTML = rows.map(r => `
     <tr>
       <td>${formatDate(r['Tanggal Update Terakhir'])}</td>
       <td class="kode-tag">${r['Kode']}</td>
+      <td>${r['Lingkup Pekerjaan'] || '-'}</td>
       <td>${r['Item Pekerjaan']}</td>
       <td><span class="status-pill ${pillClass(r['Status Terkini'])}">${r['Status Terkini'] || '-'}</span></td>
       <td>${r['Keterangan Terakhir'] || '-'}</td>
