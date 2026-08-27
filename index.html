@@ -178,6 +178,7 @@
   table.plain td { padding: 10px 10px; border-bottom: 1px solid var(--line); }
   table.plain tr:last-child td { border-bottom: none; }
 
+  .target-missing { color: var(--danger); font-weight: 700; font-size: 12.5px; }
   .settings-row { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
   .settings-row:last-child { border-bottom: none; }
   .settings-row .k { font-weight: 600; font-size: 14px; }
@@ -308,7 +309,7 @@
       </div>
       <div class="table-wrap">
         <table class="plain">
-          <thead><tr><th>Tanggal</th><th>Cabang</th><th>Lingkup</th><th>Pekerjaan</th><th>Status Progress</th><th>Keterangan</th></tr></thead>
+          <thead><tr><th>Tanggal</th><th>Cabang</th><th>Lingkup</th><th>Pekerjaan</th><th>Status Progress</th><th>Target Selesai</th><th>Keterangan</th></tr></thead>
           <tbody id="table-detail"></tbody>
         </table>
       </div>
@@ -585,22 +586,29 @@ function renderDetailTable() {
   } else {
     rows = rows.slice().sort((a, b) => new Date(b['Tanggal Update Terakhir'] || 0) - new Date(a['Tanggal Update Terakhir'] || 0));
   }
+  rows = rows.slice(0, 50);
 
   const el = document.getElementById('table-detail');
   if (rows.length === 0) {
-    el.innerHTML = '<tr><td colspan="6" class="empty-note">Tidak ada data ditemukan.</td></tr>';
+    el.innerHTML = '<tr><td colspan="7" class="empty-note">Tidak ada data ditemukan.</td></tr>';
     return;
   }
-  el.innerHTML = rows.map(r => `
+  el.innerHTML = rows.map(r => {
+    const target = r['Target Selesai']
+      ? formatDate(r['Target Selesai'])
+      : '<span class="target-missing">Target belum tersedia</span>';
+    return `
     <tr>
       <td>${formatDate(r['Tanggal Update Terakhir'])}</td>
       <td class="kode-tag">${r['Kode']}</td>
       <td>${r['Lingkup Pekerjaan'] || '-'}</td>
       <td>${r['Item Pekerjaan']}</td>
       <td><span class="status-pill ${pillClass(r['Status Terkini'])}">${r['Status Terkini'] || '-'}</span></td>
+      <td>${target}</td>
       <td>${r['Keterangan Terakhir'] || '-'}</td>
     </tr>
-  `).join('');
+  `;
+  }).join('');
 }
 
 // ---------- PENGATURAN ----------
