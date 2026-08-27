@@ -112,6 +112,9 @@
   .update-date { font-size: 11px; color: var(--muted); white-space: nowrap; }
   .update-kode { font-weight: 700; font-size: 12.5px; margin-top: 6px; }
   .update-item-name { font-size: 12px; color: var(--muted); margin-top: 1px; }
+  .update-transition { font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .update-transition .from { text-decoration: line-through; opacity: .7; }
+  .update-transition .arrow { margin: 0 4px; color: var(--accent); }
   .update-date { font-size: 11px; color: var(--muted); margin-top: 4px; }
   .update-ket { font-size: 11.5px; color: var(--muted); margin-top: 3px; font-style: italic; }
 
@@ -461,11 +464,15 @@ function renderUpdateList(items) {
   }
   el.innerHTML = items.map(it => {
     const accentClass = it.status === 'Finish' ? 'finish-accent' : (it.status === 'On Hold' ? 'hold-accent' : '');
+    const transition = it.statusSebelumnya
+      ? `<div class="update-transition"><span class="from">${it.statusSebelumnya}</span><span class="arrow">→</span><strong>${it.status}</strong></div>`
+      : '';
     return `
     <div class="update-item ${accentClass}">
       <span class="status-pill ${pillClass(it.status)}">${it.status}</span>
       <div class="update-kode">${it.kode}</div>
       <div class="update-item-name">${it.item}</div>
+      ${transition}
       <div class="update-date">${formatDate(it.tanggal)}</div>
       ${it.keterangan ? `<div class="update-ket">"${it.keterangan}"</div>` : ''}
     </div>
