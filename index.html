@@ -97,6 +97,8 @@
   .stat-row.good .stat-value { color: var(--good); }
   .stat-row.warn { border-left-color: var(--warn); }
   .stat-row.warn .stat-value { color: var(--warn); }
+  .stat-row.hold { border-left-color: #6D5DAD; background: #F3F0FB; }
+  .stat-row.hold .stat-value { color: #6D5DAD; }
 
   .update-item { padding: 10px 12px; border-bottom: 1px solid var(--line); border-left: 3px solid var(--accent-soft); border-radius: 0 8px 8px 0; margin-bottom: 2px; }
   .update-item.finish-accent { border-left-color: var(--good); }
@@ -237,8 +239,12 @@
               <span class="label"><span class="badge-dot" style="background:var(--warn)"></span> Sedang Berjalan</span>
               <span class="stat-value" id="stat-berjalan">-</span>
             </div>
-            <div class="stat-row danger" data-cat="tertunda" data-title="Proyek Tertunda">
-              <span class="label"><span class="badge-dot danger"></span> Tertunda</span>
+            <div class="stat-row hold" data-cat="onHold" data-title="Proyek On Hold">
+              <span class="label"><span class="badge-dot" style="background:#6D5DAD"></span> On Hold</span>
+              <span class="stat-value" id="stat-onhold">-</span>
+            </div>
+            <div class="stat-row danger" data-cat="tertunda" data-title="Proyek Overdue">
+              <span class="label"><span class="badge-dot danger"></span> Overdue</span>
               <span class="stat-value" id="stat-tertunda">-</span>
             </div>
           </div>
@@ -255,7 +261,7 @@
         </div>
         <div class="panel">
           <table class="radar-table">
-            <thead><tr><th>Cabang</th><th>Lingkup</th><th>Pekerjaan</th><th>Status</th><th>Keterangan</th></tr></thead>
+            <thead><tr><th>Cabang</th><th>Lingkup</th><th>Pekerjaan</th><th>PIC</th><th>Status</th><th>Target Selesai</th><th>Keterangan</th></tr></thead>
             <tbody id="table-radar"></tbody>
           </table>
         </div>
@@ -309,7 +315,7 @@
       </div>
       <div class="table-wrap">
         <table class="plain">
-          <thead><tr><th>Tanggal</th><th>Cabang</th><th>Lingkup</th><th>Pekerjaan</th><th>Status Progress</th><th>Target Selesai</th><th>Keterangan</th></tr></thead>
+          <thead><tr><th>Tanggal</th><th>Cabang</th><th>Lingkup</th><th>Pekerjaan</th><th>PIC</th><th>Status Progress</th><th>Target Selesai</th><th>Keterangan</th></tr></thead>
           <tbody id="table-detail"></tbody>
         </table>
       </div>
@@ -385,6 +391,7 @@ async function loadDashboard() {
   document.getElementById('stat-total').textContent = data.total;
   document.getElementById('stat-selesai').textContent = data.selesai;
   document.getElementById('stat-berjalan').textContent = data.berjalan;
+  document.getElementById('stat-onhold').textContent = data.onHold;
   document.getElementById('stat-tertunda').textContent = data.tertunda;
 
   renderUpdateList(data.updateTerbaru);
@@ -405,7 +412,7 @@ function openRadarModal(items) {
   } else {
     body.innerHTML = `
       <table class="radar-table">
-        <thead><tr><th>Cabang</th><th>Lingkup</th><th>Pekerjaan</th><th>Status</th><th>Keterangan</th></tr></thead>
+        <thead><tr><th>Cabang</th><th>Lingkup</th><th>Pekerjaan</th><th>PIC</th><th>Status</th><th>Target Selesai</th><th>Keterangan</th></tr></thead>
         <tbody>${items.map(radarRowHtml).join('')}</tbody>
       </table>
     `;
@@ -485,13 +492,13 @@ function radarRowHtml(it) {
   const badge = it.terlambat
     ? `<span class="chip late">❗ Out Of Time ${Math.abs(it.sisaHari)} hari</span>`
     : `<span class="chip soon">⚠️ Due Date ${it.sisaHari} hari</span>`;
-  return `<tr><td class="kode-tag">${it.kode}</td><td>${it.lingkup || '-'}</td><td>${it.item}</td><td><span class="status-pill ${pillClass(it.status)}">${it.status}</span></td><td>${badge}</td></tr>`;
+  return `<tr><td class="kode-tag">${it.kode}</td><td>${it.lingkup || '-'}</td><td>${it.item}</td><td>${it.pic || '-'}</td><td><span class="status-pill ${pillClass(it.status)}">${it.status}</span></td><td>${formatDate(it.targetSelesai)}</td><td>${badge}</td></tr>`;
 }
 
 function renderRadarTable(items) {
   const el = document.getElementById('table-radar');
   if (!items || items.length === 0) {
-    el.innerHTML = '<tr><td colspan="5" class="empty-note">Tidak ada proyek mendekati target.</td></tr>';
+    el.innerHTML = '<tr><td colspan="7" class="empty-note">Tidak ada proyek mendekati target.</td></tr>';
     return;
   }
   el.innerHTML = items.map(radarRowHtml).join('');
@@ -590,7 +597,7 @@ function renderDetailTable() {
 
   const el = document.getElementById('table-detail');
   if (rows.length === 0) {
-    el.innerHTML = '<tr><td colspan="7" class="empty-note">Tidak ada data ditemukan.</td></tr>';
+    el.innerHTML = '<tr><td colspan="8" class="empty-note">Tidak ada data ditemukan.</td></tr>';
     return;
   }
   el.innerHTML = rows.map(r => {
@@ -603,6 +610,7 @@ function renderDetailTable() {
       <td class="kode-tag">${r['Kode']}</td>
       <td>${r['Lingkup Pekerjaan'] || '-'}</td>
       <td>${r['Item Pekerjaan']}</td>
+      <td>${r['PIC'] || '-'}</td>
       <td><span class="status-pill ${pillClass(r['Status Terkini'])}">${r['Status Terkini'] || '-'}</span></td>
       <td>${target}</td>
       <td>${r['Keterangan Terakhir'] || '-'}</td>
