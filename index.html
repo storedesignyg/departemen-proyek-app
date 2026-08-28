@@ -435,13 +435,13 @@ function openModal(title, items) {
   body.innerHTML = items.length === 0
     ? '<div class="empty-note">Tidak ada data.</div>'
     : items.map(it => `
-        <div class="modal-row" style="flex-direction:column;align-items:stretch;gap:4px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
-            <span class="kode-tag">${it.kode || '-'}</span>
-            <span style="flex:1">${it.item}</span>
+        <div class="modal-row" style="align-items:flex-start;">
+          <span class="kode-tag">${it.kode || '-'}</span>
+          <span style="flex:1">${it.item}</span>
+          <div style="text-align:right;">
             <span class="status-pill ${pillClass(it.status)}">${it.status}</span>
+            ${it.keterangan ? `<div class="update-ket" style="text-align:right;margin-top:3px;">"${it.keterangan}"</div>` : ''}
           </div>
-          ${it.keterangan ? `<div class="update-ket" style="margin-top:0;">"${it.keterangan}"</div>` : ''}
         </div>
       `).join('');
   document.getElementById('modal-overlay').classList.add('open');
